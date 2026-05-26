@@ -1,0 +1,424 @@
+[Adblock Plus 2.0]
+! Title: AakList Modern (Anti-Adblock Killer)
+! Version: 11.0
+! Expires: 3 days
+! Author: Reek (Original) | Modernized 2025
+! License: https://creativecommons.org/licenses/by-sa/4.0/
+! Homepage: https://github.com/reek/anti-adblock-killer/
+! Description: قائمة فلترة محدّثة لـ uBlock Origin — متوافقة مع AAK Modern v11.0
+!
+! ╔══════════════════════════════════════════════════════════╗
+! ║  ما الجديد في هذا الإصدار؟                               ║
+! ║  - استخدام scriptlets الحديثة لـ uBlock Origin           ║
+! ║  - دعم Admiral + SourcePoint 2.0 + CMP/TCF v2            ║
+! ║  - إزالة الروابط الميتة (reek.github.io, pagefair...)    ║
+! ║  - إصلاح $object-subrequest → $object (deprecated)       ║
+! ║  - إضافة فلاتر CSS حديثة للـ adblock walls               ║
+! ║  - تحسين قواعد FuckAdBlock / BlockAdBlock                ║
+! ╚══════════════════════════════════════════════════════════╝
+!
+! ════════════════════════════════════════════════════════════
+! قسم 1 — كاشفات Anti-Adblock العامة (GENERIC)
+! ════════════════════════════════════════════════════════════
+!
+! ── FuckAdBlock & BlockAdBlock (جميع الإصدارات) ──
+/fuckadblock.js$script
+/blockadblock.js$script
+/fuckadblock.min.js$script
+/blockadblock.min.js$script
+/fab/FAB.js$script
+! Allow FuckAdBlock bait element
+#@#.pub_300x250
+#@#.pub_300x250m
+#@#.pub_728x90
+#@#.text-ad
+#@#.textAd
+#@#.text_ad
+#@#.text_ads
+#@#.text-ads
+#@#.text-ad-links
+!
+! ── Scriptlet: تعطيل FuckAdBlock/BlockAdBlock ──
+! يحقن fake FuckAdBlock عبر uBO scriptlet
+*##+js(set-constant, fuckAdBlock, noopFunc)
+*##+js(set-constant, blockAdBlock, noopFunc)
+*##+js(set-constant, FuckAdBlock, noopFunc)
+*##+js(set-constant, BlockAdBlock, noopFunc)
+!
+! ── canRunAds / isAdBlockActive ──
+*##+js(set-constant, canRunAds, true)
+*##+js(set-constant, canShowAds, true)
+*##+js(set-constant, isAdBlockActive, false)
+*##+js(set-constant, adBlockDetected, false)
+*##+js(set-constant, adblockDetected, false)
+*##+js(set-constant, adblock, false)
+!
+! ── مكتبات كشف AdBlock الشائعة ──
+/blockcake.js$script
+/anti-ad-buster.js$script
+/jquery.adblock-detector.js$script
+/jquery.adblock.js$script
+/jquery.antiadsblock.js$script
+/aadb/script.js$script
+/AdblockDetector.js$script
+/adblockbait.js$script
+/adblockchecker.js$script
+/adblock-blocker/$script
+/adb_detector.$script
+/adblock_detector.$script
+/adblockdetect.$script
+/adblockdetection.$script
+/anti_ab.$script
+/antiadblock.$script
+/wp-content/plugins/anti_ad_blocker/$script
+/kill-adblock/js/function.js$script
+!
+! ── WordPress plugins لمكافحة AdBlock ──
+/wp-content/plugins/ad-blocking-advisor/$script,stylesheet
+/wp-content/plugins/ad-block-defender/$script
+/wp-content/plugins/deadblocker/$script,stylesheet
+/wp-content/plugins/ibd-block-adblocker/$script,stylesheet
+/wp-content/plugins/no-adblock/$script
+/wp-content/plugins/anti-block/$script
+/plugins/adblock-notify-by-bweb/$script
+/js/an-detect.min.js$script
+/js/an-scripts.js$script
+/js/an-scripts.min.js$script
+/plugins/better-stop-adblock/$script
+/AdblockDetector/handler.min.js$script
+/wp-content/plugins/*/adblock-detector.min.js$script
+/wp-content/themes/rehub/js/adblock_notify.js$script
+!
+! ── Adblock Walls / Overlays — CSS Cosmetic ──
+! (يُكمل هذا ما يقوم به السكريبت)
+##.adblock-overlay
+##.adblock-wall
+##.adblock-notice
+##.ab-overlay
+##.ab-message
+##.adb-overlay
+##.adb_overlay
+##.anti-adblock
+##.antiblock-overlay
+##.block-adblock
+##.detect-adblock
+##div[id*="adblock"][class*="modal"]
+##div[id*="adblock"][class*="overlay"]
+##div[id*="adblock"][class*="popup"]
+##div[id*="adblock-alert"]
+##div[id*="adblock_warning"]
+##div[id*="ab-detection"]
+!
+! ── صفحات التوقف عند كشف AdBlock ──
+||stopadblock.org/adblocker-deaktivieren$subdocument
+||adblockconverter.com/js/aab.js$script,third-party
+||howtoremoveadblock.com/js/adblock-detector.js$script
+/adblock/adblockpopup.js$script
+!
+! ── AdReactor / AdUnBlock ──
+||adreactor.com/js/FAB.js$script,third-party
+||adunblock.com/code/*.html
+!
+! ════════════════════════════════════════════════════════════
+! قسم 2 — الأنظمة الحديثة (2020-2025)
+! ════════════════════════════════════════════════════════════
+!
+! ── Admiral (نظام Recovery/Consent الحديث) ──
+! يحقن "admiral" على معظم المواقع
+*##+js(set-constant, admiral, noopFunc)
+*##+js(set-constant, __admiral, noopFunc)
+!
+! ── SourcePoint / _sp_ (CMP + adblock recovery) ──
+! الإصدار 1.x
+*##+js(set-constant, _sp_.config.content_control_callback, noopFunc)
+! الإصدار 2.x
+*##+js(set-constant, _sp_.executeMessaging, noopFunc)
+*##+js(set-constant, _sp_.showMessage, noopFunc)
+*##+js(json-prune, _sp_ config adblock_url)
+! مواقع تستخدم SourcePoint
+marketwatch.com##+js(set-constant, _sp_.config.content_control_callback, noopFunc)
+deadline.com##+js(set-constant, _sp_.config.content_control_callback, noopFunc)
+nypost.com##+js(set-constant, _sp_.config.content_control_callback, noopFunc)
+nasdaq.com##+js(set-constant, _sp_.config.content_control_callback, noopFunc)
+techcrunch.com##+js(set-constant, _sp_.config.content_control_callback, noopFunc)
+zdnet.com##+js(set-constant, _sp_.config.content_control_callback, noopFunc)
+!
+! ── IAB TCF v2 / CMP bypass ──
+! منع نوافذ الموافقة التي تحجب المحتوى
+*##+js(set-constant, __tcfapi, noopFunc)
+*##+js(set-constant, __cmp, noopFunc)
+!
+! ── PageFair (خدمة قياس AdBlock — تتبّع) ──
+||pagefair.com^$third-party
+||pagefair.net^$third-party
+!
+! ── Prebid / Header Bidding anti-adblock ──
+*##+js(set-constant, pbjs.que, [])
+!
+! ── BlockAdBlock v3 / v4 (bab_elementid) ──
+*##+js(set-timeout-defuser, bab_elementid, 4000)
+*##+js(no-setTimeout-if, bab_elementid)
+!
+! ── AntiBlock.org (جميع الإصدارات) ──
+! يُعطّل صوت التنبيه
+*##+js(no-setInterval-if, antiblock)
+!
+! ── Adbuddy ──
+###adbuddy-no-adb-container
+###adbuddy-overlay
+*##+js(set-constant, closeAdbuddy, noopFunc)
+!
+! ── WordpressThemes / AdBlock Notify ──
+! https://wordpress.org/plugins/adblock-notify-by-bweb/
+@@/plugins/blockalyzer-adblock-counter/img/ads/$image
+@@/plugins/blockalyzer-adblock-counter/js/advert.js$script
+@@/plugins/ad-blocking-detector/assets/js/$script
+!
+! ════════════════════════════════════════════════════════════
+! قسم 3 — AdDefend (مواقع أوروبية وألمانية)
+! ════════════════════════════════════════════════════════════
+!
+spiegel.de,stern.de,focus.de,computerbild.de,finanzen.net##+js(no-setTimeout-if, uabInject)
+clubic.com,macg.co,igen.fr,begeek.fr##+js(no-setTimeout-if, uabInject)
+gamestar.de,sat1.##+js(no-setTimeout-if, uabInject)
+transfermarkt.de,rp-online.de##+js(no-setTimeout-if, uabInject)
+!
+! ════════════════════════════════════════════════════════════
+! قسم 4 — مواقع محددة (Specific Sites)
+! ════════════════════════════════════════════════════════════
+!
+! ── canRunAds (CanRunAds pattern) ──
+@@||straight-world.de/js/ads.js$script
+@@||cpubenchmark.net/js/ads.js$script
+!
+! ── Google Syndication (ضرورية لبعض المواقع) ──
+@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,domain=freebitco.in|freedoge.co.in|file4go.com|apkmirror.com|4chan.org|onperiscope.com|mrpiracy.xyz|mrpiracy.club
+@@||pagead2.googlesyndication.com/pagead/show_ads.js$domain=pogocheats.net|buickforums.com|tyrant.40in.net|mojevideo.sk
+!
+! ── Forbes ──
+forbes.com##+js(cookie-remover, welcomeAd)
+forbes.com##+js(cookie-remover, dailyWelcomeCookie)
+forbes.com##.gate-container
+forbes.com##.welcome-gate
+!
+! ── The Guardian ──
+theguardian.com##.js-adblock-sticky
+theguardian.com##.site-message--adblock-message
+!
+! ── apkmirror.com ──
+apkmirror.com##script:has-text(canRunAds = false)
+apkmirror.com#@#.adsbygoogle
+@@||pagead2.googlesyndication.com/pagead/js/$script,domain=apkmirror.com
+!
+! ── 4chan.org ──
+4chan.org#@#.ad-plea
+4chan.org#@#.topad
+4chan.org#@#.middlead
+4chan.org#@#.bottomad
+!
+! ── pornhub ──
+pornhub.com,tube8.com###adBlockAlertWrap
+pornhub.com,tube8.com###abAlert
+pornhub.com##+js(set-constant, adblock, false)
+!
+! ── FuckAdBlock مخصّص (مواقع بأسماء instances مختلفة) ──
+gq.com#@#.pub_300x250
+gq.com#@#.pub_300x250m
+gq.com#@#.pub_728x90
+gq.com#@#.text-ad
+gq.com#@#.textAd
+gq.com#@#.text_ad
+videopremium.tv#@#.pub_300x250
+videopremium.tv#@#.pub_728x90
+hdmovie14.net#@#.pub_300x250
+embedupload.com#@#.pub_300x250
+titlovi.com#@#.pub_300x250
+cinemablend.com#@#.adsbox
+fullmatchesandshows.com#@#.adsense
+cnubis.com#@#.pub_300x250
+!
+! ── megogo.net ──
+megogo.net##+js(set-constant, adBlock, false)
+megogo.net##+js(set-constant, showAdBlockMessage, noopFunc)
+!
+! ── mywifiext.net / speedtest ──
+beta.speedtest.net##+js(set-constant, adsOoklaComReachable, true)
+beta.speedtest.net##+js(set-constant, scriptsLoaded, noopFunc)
+!
+! ── Bloomberg ──
+bloomberg.com###adBlockerContainer
+!
+! ── المواقع الإخبارية الفرنسية ──
+20minutes.fr,20min.fr##.ab-container
+bfmtv.com##.geste
+01net.com##.geste
+leparisien.fr,lefigaro.fr,lemonde.fr##.adblock-msg
+!
+! ── مواقع البولندية / الأوروبية الشائعة ──
+fz.se###AdBlockerInfo
+ppe.pl###abl
+benchmark.pl###adblock-info
+londynek.net###abp
+se.pl###adb_popup
+!
+! ── مواقع التورنت ──
+aternos.org###atblck
+aternos.org###detect
+thepiratebay.org,1337x.to##.adblock-notice
+##DIV[class*="adblock-wall"]
+!
+! ── مواقع البيتكوين / Faucets ──
+freebitco.in,freedoge.co.in#@#.adsbygoogle
+freebitco.in,freedoge.co.in#@#.ad-img
+@@||freebitco.in/show_ads.js$script
+@@||freedoge.co.in/show_ads.js$script
+!
+! ── مواقع عربية ──
+elahmad.com#@##adblock
+watcharab.com#@##adblock
+kooora.com#@##adblock
+!
+! ── مواقع آسيوية ──
+xiaopan.co#@#.adsbygoogle
+!
+! ── Openload (network) ──
+@@||openload.co^$generichide
+@@||openload.io^$generichide
+!
+! ── Vizer / Vipleague ──
+vizer.tv#@#.adsbox
+vipleague.is,vipleague.me,vipbox.tv,vipbox.co,strikeout.co,strikeout.me##script + script + script + style + div[id]
+strikeout.me,strikeout.co###overlayad
+!
+! ── مواقع المانغا والأنيمي ──
+readms.com###reader-sky
+myanimelist.net##._unit
+samehadaku.net#@##adsense
+!
+! ── Folha / indiatimes ──
+folha.uol.com.br##+js(set-constant, paywall_access, true)
+folha.uol.com.br##+js(set-constant, folha_ads, true)
+indiatimes.com#@#div[id^="div-gpt-ad"]
+hindustantimes.com##+js(set-constant, canRun, true)
+!
+! ════════════════════════════════════════════════════════════
+! قسم 5 — حجب التتبع والبرامج الضارة
+! ════════════════════════════════════════════════════════════
+!
+! ── خدمات التتبع المرتبطة بـ anti-adblock ──
+||pagefair.com^$third-party
+||pagefair.net^$third-party
+||histats.com^$third-party
+||compteur-visite.com^$third-party
+!
+! ── روابط ضارة ──
+||getapplicationmy.info^
+||doremido.com^
+||speednetwork14.com^
+||permittingnorthlandseamen.info^
+!
+! ════════════════════════════════════════════════════════════
+! قسم 6 — Popups / Shortners / Unwanted
+! ════════════════════════════════════════════════════════════
+!
+||everydaycarry.com^$popup
+||bet-at-home.com^$popup
+||scorebull.com/adv/$popup
+||atrx7.com^$popup
+||dealxplorer.org^$popup
+!
+! ── adf.ly (anti-adblock) ──
+@@||adf.ly^$generichide
+@@||j.gs^$generichide
+@@||q.gs^$generichide
+@@||s1-adfly.com/show.php$subdocument,domain=adf.ly|j.gs|q.gs
+!
+! ── linkbucks.com (Visit Script) ──
+||linkbucks.com/visitScript/$script,third-party
+||allanalpass.com/visitScript/$script,third-party
+||any.gs/visitScript/$script,third-party
+!
+! ── shorte.st ──
+||cdn.shorte.st/link-converter.min.js$script,third-party
+!
+! ── ouo.io ──
+/js/ouo/entry.js$script,third-party
+||cdn.ouo.io/js/full-page-script.js$script,third-party
+!
+! ════════════════════════════════════════════════════════════
+! قسم 7 — Streaming / مواقع البث
+! ════════════════════════════════════════════════════════════
+!
+! floatLayer (شبكة مواقع بث)
+tvportugalhd.info,tvportugalhd.com,crichd.tv,cast4u.tv,pirlotv.tv##[id^="floatLayer"]
+tvportugalhd.info,tvportugalhd.com##[id^="bannerfloat"]
+!
+! ── مواقع البث العربية ──
+kooora.com###notice
+crichd.tv###notice
+cast4u.tv###notice
+cast4u.tv###video_ads_overdiv
+!
+! ── vipleague / vipbox ──
+vipbox.tv,vipbox.co,vipbox.biz,vipbox.sx###html3
+!
+! ────────────────────────────────────────────────────────────
+! قسم 8 — التكامل مع سكريبت AAK Modern
+! (قواعد تُكمّل ما يفعله الـ Tampermonkey script)
+! ────────────────────────────────────────────────────────────
+!
+! هذه القواعد تعمل بالتوازي مع Anti-Adblock Killer Modern v11.0
+! السكريبت يتعامل مع JavaScript، والقائمة تتعامل مع الشبكة + CSS
+!
+! ── منع تحميل أنظمة كشف AdBlock شائعة ──
+/adblock-detect.$script
+/detect-adblock.$script
+/ad-block-detect.$script
+/adblock.detect.$script
+/js/adblock.$script
+/js/adb.$script,domain=~openload.co|~openload.io
+!
+! ── حماية الـ bait elements (يستخدمها السكريبت) ──
+#@#.myTestAd
+#@##tester
+#@##adpbtest
+#@##ad-tester
+!
+! ── منع scriptlet الأنظمة الإعلانية التي تكشف AdBlock ──
+! BlockAdBlock customized
+*##+js(no-setTimeout-if, /bab_elementid|BlockAdBlock|blockAdBlock/)
+! Antiblock.org (متغيّرات عشوائية)
+*##+js(set-constant, abo2, undefined)
+*##+js(set-constant, abo3, undefined)
+*##+js(set-constant, bsa, undefined)
+!
+! ── مواقع تعرض رسائل "disable adblock" ──
+##div:has(> .adblock-message)
+##div:has(> .disable-adblock)
+##[data-adblock-notice]
+!
+! ── منع رسائل الـ adblock الصوتية ──
+! (يتعامل معها السكريبت أيضاً)
+||/adblok.mp3$media
+||/adblock.mp3$media
+||/adblock_audio.$media
+!
+! ════════════════════════════════════════════════════════════
+! قسم 9 — للاستخدام الداخلي
+! ════════════════════════════════════════════════════════════
+!
+! حذف المرجع الميّت للتحقق من AakList
+! كان: ###k2Uw7isHrMm5JXP1Vwdxc567ZKc1aZ4I
+! والآن: لا يوجد خادم خارجي — القائمة مكتفية بذاتها
+!
+! ── السماح بـ CDN الموثوقة ──
+@@||cdn.jsdelivr.net/jwplayer/$script
+@@||github.com/reek/anti-adblock-killer/
+@@||raw.githubusercontent.com/reek/anti-adblock-killer/
+!
+! ════════════════════════════════════════════════════════════
+! تحديثات دورية مقترحة:
+! - تحقق من قائمة uBlock filters الرسمية
+! - استخدم https://filterlists.com للقوائم المتخصصة
+! - يُنصح باستخدام "uBlock Origin Lite" في Chrome MV3
+! ════════════════════════════════════════════════════════════
